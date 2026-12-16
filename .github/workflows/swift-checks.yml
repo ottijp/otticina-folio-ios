@@ -34,3 +34,21 @@ jobs:
           persist-credentials: false
       - name: Check formatting
         run: ./scripts/check.sh format
+
+  test:
+    name: Xcode tests
+    runs-on: xcode-27
+    timeout-minutes: 25
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Run tests
+        run: |
+          xcodebuild test \
+            -project OtticinaFolio.xcodeproj \
+            -scheme OtticinaFolio \
+            -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' \
+            CODE_SIGNING_ALLOWED=NO
