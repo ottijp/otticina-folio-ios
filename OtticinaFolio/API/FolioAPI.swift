@@ -164,8 +164,9 @@ struct FolioAPI {
   }
 
   /// 既読・未読ステータスの更新
-  func updateReadStates(_ updates: [PendingRead], accessToken: String) async throws -> [ReadResult]
-  {
+  func updateReadStates(
+    _ updates: [PendingRead], accessToken: String
+  ) async throws -> [ReadResult] {
     var request = authorizedRequest(
       url: baseURL.appendingPathComponent("api/articles/read"), accessToken: accessToken)
     request.httpMethod = "PUT"
@@ -182,9 +183,9 @@ struct FolioAPI {
     return request
   }
 
-  private func post<Body: Encodable, Response: Decodable>(_ path: String, body: Body) async throws
-    -> Response
-  {
+  private func post<Body: Encodable, Response: Decodable>(
+    _ path: String, body: Body
+  ) async throws -> Response {
     var request = URLRequest(url: baseURL.appendingPathComponent(path))
     request.httpMethod = "POST"
     request.setValue("application/json", forHTTPHeaderField: "Content-Type")

@@ -117,13 +117,19 @@ private struct ArticleWebContentView: View {
     } else {
       titleHTML = title
     }
-    let date = article.publicationDate.map {
-      $0.formatted(date: .abbreviated, time: .shortened)
-    } ?? ""
-    let content =
-      showFallback
-      ? "<p class=\"load-error-notice\">\(escapeHTML(String(localized: "Unable to display article content.")))</p><p style=\"white-space: pre-wrap\">\(escapeHTML(ArticleExcerpt.make(from: article.content)))</p>"
-      : article.content
+    let date =
+      article.publicationDate.map {
+        $0.formatted(date: .abbreviated, time: .shortened)
+      } ?? ""
+    let content: String
+    if showFallback {
+      let notice = escapeHTML(String(localized: "Unable to display article content."))
+      let excerpt = escapeHTML(ArticleExcerpt.make(from: article.content))
+      content =
+        "<p class=\"load-error-notice\">\(notice)</p><p style=\"white-space: pre-wrap\">\(excerpt)</p>"
+    } else {
+      content = article.content
+    }
     let accent = UIColor(FolioStyle.accent)
     let lightAccent = cssColor(accent, style: .light)
     let darkAccent = cssColor(accent, style: .dark)
@@ -134,19 +140,25 @@ private struct ArticleWebContentView: View {
       <style>
       :root { color-scheme: light dark; --accent-color: \(lightAccent); }
       @media (prefers-color-scheme: dark) { :root { --accent-color: \(darkAccent); } }
-      body { font: -apple-system-body; color: -apple-system-label; background: -apple-system-background; margin: \(FolioStyle.Spacing.sm)px; overflow-wrap: anywhere; }
+      body {
+        font: -apple-system-body; color: -apple-system-label; background: -apple-system-background;
+        margin: \(FolioStyle.Spacing.sm)px; overflow-wrap: anywhere;
+      }
       body > header { display: flex; flex-direction: column; gap: \(FolioStyle.Spacing.xs)px; }
       body > header .feed { font: -apple-system-subheadline; color: -apple-system-secondary-label; margin: 0 }
       body > header h1 { font: -apple-system-title2; font-weight: bold; text-align: start; margin: 0; }
       body > header h1 a { color: inherit; }
-      body > header time { display: block; font: -apple-system-footnote; color: -apple-system-secondary-label; margin: 0; }
-      body > hr { border: none; height: 1px; background-color: -apple-system-separator; margin-block: \(FolioStyle.Spacing.sm)px; }
+      body > header time { display: block; font: -apple-system-footnote;
+        color: -apple-system-secondary-label; margin: 0; }
+      body > hr { border: none; height: 1px; background-color: -apple-system-separator;
+        margin-block: \(FolioStyle.Spacing.sm)px; }
       main > .load-error-notice { font: -apple-system-footnote; color: -apple-system-secondary-label; }
       a { color: var(--accent-color); text-decoration: none; }
       img, video, iframe { max-width: 100%; height: auto; }
       pre { white-space: pre-wrap; }
       </style></head><body>
-      <header><div class="feed">\(escapeHTML(article.feedTitle))</div><h1>\(titleHTML)</h1><time>\(escapeHTML(date))</time></header>
+      <header><div class="feed">\(escapeHTML(article.feedTitle))</div>
+      <h1>\(titleHTML)</h1><time>\(escapeHTML(date))</time></header>
       <hr class="divider">
       <main>\(content)</main></body></html>
       """
@@ -168,7 +180,9 @@ private struct ArticleWebContentView: View {
     var green: CGFloat = 0
     var blue: CGFloat = 0
     var alpha: CGFloat = 0
-    guard resolved.getRed(&red, green: &green, blue: &blue, alpha: &alpha) else { return "-webkit-link" }
+    guard resolved.getRed(&red, green: &green, blue: &blue, alpha: &alpha) else {
+      return "-webkit-link"
+    }
     return String(
       format: "#%02x%02x%02x%02x",
       Int((red * 255).rounded()), Int((green * 255).rounded()),
@@ -184,10 +198,10 @@ private struct ArticleNavigationDecider: WebPage.NavigationDeciding {
     preferences: inout WebPage.NavigationPreferences
   ) async -> WKNavigationActionPolicy {
     guard action.navigationType == .linkActivated else { return .allow }
-    if let url = action.request.url,
-      ["http", "https"].contains(url.scheme?.lowercased() ?? "")
-    {
-      await UIApplication.shared.open(url)
+    if let url = action.request.url {
+      if ["http", "https"].contains(url.scheme?.lowercased() ?? "") {
+        await UIApplication.shared.open(url)
+      }
     }
     return .cancel
   }

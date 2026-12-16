@@ -8,7 +8,7 @@ import XCTest
       let model = ReaderModel(previewArticles: [
         Article(
           id: 1, feedID: 1, feedTitle: "Feed", title: "Article", url: nil,
-          content: "", publishedAt: nil, isRead: false, version: 3)
+          content: "", publishedAt: nil, isRead: false, version: 3),
       ])
 
       model.setRead(true, ids: [1])
@@ -27,7 +27,7 @@ import XCTest
       let model = ReaderModel(previewArticles: [
         Article(
           id: 1, feedID: 1, feedTitle: "Feed", title: "Article", url: nil,
-          content: "", publishedAt: nil, isRead: false, version: 0)
+          content: "", publishedAt: nil, isRead: false, version: 0),
       ])
       model.setRead(true, ids: [1])
 

@@ -2,18 +2,29 @@ import Foundation
 
 /// 記事のリード文
 enum ArticleExcerpt {
-  private static let hiddenContent = try! NSRegularExpression(
+  private static let hiddenContent = expression(
     pattern: "<!--.*?-->|<(script|style)\\b[^>]*>.*?</\\1\\s*>",
     options: [.caseInsensitive, .dotMatchesLineSeparators]
   )
-  private static let tags = try! NSRegularExpression(pattern: "<[^>]*>")
-  private static let entities = try! NSRegularExpression(
+  private static let tags = expression(pattern: "<[^>]*>")
+  private static let entities = expression(
     pattern: "&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]+);")
   private static let namedEntities: [String: String] = [
     "amp": "&", "lt": "<", "gt": ">", "quot": "\"", "apos": "'", "nbsp": " ",
     "mdash": "—", "ndash": "–", "hellip": "…", "rsquo": "’", "lsquo": "‘",
     "rdquo": "”", "ldquo": "“", "copy": "©", "reg": "®",
   ]
+
+  /// 不正な正規表現は開発時エラーとして正規表現オブジェクトを生成する
+  private static func expression(
+    pattern: String, options: NSRegularExpression.Options = []
+  ) -> NSRegularExpression {
+    do {
+      return try NSRegularExpression(pattern: pattern, options: options)
+    } catch {
+      preconditionFailure("Invalid regular expression: \(pattern): \(error)")
+    }
+  }
 
   /// htmlからプレーン表示用のテキストを作る
   static func make(from html: String) -> String {

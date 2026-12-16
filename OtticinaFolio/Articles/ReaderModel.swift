@@ -73,37 +73,12 @@ final class ReaderModel: ObservableObject {
       let tokens = try await sessionModel.refreshTokensIfNeeded()
       guard current == generation else { return }
       let api = FolioAPI(baseURL: session.serverURL)
-      // 既読状態が同期待ちの記事を同期する
-      while !articleCache.pending.isEmpty {
-        let batch = Array(articleCache.pending.prefix(1000))
-        let results = try await api.updateReadStates(batch, accessToken: tokens.accessToken)
-        guard current == generation else { return }
-        guard results.count == batch.count else { throw APIError.invalidResponse }
-        var hasConflict = false
-        var updated = articleCache
-        for result in results {
-          guard let pending = batch.first(where: { $0.id == result.id }) else {
-            throw APIError.invalidResponse
-          }
-          if result.status == "ok", result.isRead == pending.isRead, let version = result.version {
-            // 正常に同期された同期待ちを削除する
-            if let index = updated.articles.firstIndex(where: { $0.id == result.id }) {
-              updated.articles[index].version = version
-            }
-            updated.pending.removeAll { $0.id == result.id }
-          } else {
-            // コンフリクト発生を記録する
-            if result.status == "conflict", let version = result.version,
-              let index = updated.pending.firstIndex(where: { $0.id == result.id })
-            {
-              updated.pending[index].version = version
-            }
-            hasConflict = true
-          }
-        }
-        try saveCache(snapshot: snapshot, articles: updated)
-        articleCache = updated
-        if hasConflict { throw SyncError.conflict }
+      // 既読状態を同期する
+      guard
+        try await syncPendingReadStates(
+          api: api, accessToken: tokens.accessToken, generation: current)
+      else {
+        return
       }
       // サーバからフィード・記事を取得して同期する
       async let feeds = api.feeds(accessToken: tokens.accessToken)
@@ -121,6 +96,52 @@ final class ReaderModel: ObservableObject {
       guard current == generation else { return }
       errorMessage = error.localizedDescription
     }
+  }
+
+  /// 既読状態の同期待ち記事を1000件単位で同期する
+  private func syncPendingReadStates(
+    api: FolioAPI, accessToken: String, generation current: UUID
+  ) async throws -> Bool {
+    while !articleCache.pending.isEmpty {
+      let batch = Array(articleCache.pending.prefix(1000))
+      let results = try await api.updateReadStates(batch, accessToken: accessToken)
+      guard current == generation else { return false }
+      guard results.count == batch.count else { throw APIError.invalidResponse }
+      var updated = articleCache
+      let hasConflict = try applyReadResults(results, batch: batch, to: &updated)
+      try saveCache(snapshot: snapshot, articles: updated)
+      articleCache = updated
+      if hasConflict { throw SyncError.conflict }
+    }
+    return true
+  }
+
+  /// 既読状態の同期結果をローカルのデータに反映する
+  private func applyReadResults(
+    _ results: [FolioAPI.ReadResult], batch: [PendingRead], to updated: inout ArticleCache
+  ) throws -> Bool {
+    var hasConflict = false
+    for result in results {
+      guard let pending = batch.first(where: { $0.id == result.id }) else {
+        throw APIError.invalidResponse
+      }
+      if result.status == "ok", result.isRead == pending.isRead, let version = result.version {
+        // 正常に同期された同期待ちを削除する
+        if let index = updated.articles.firstIndex(where: { $0.id == result.id }) {
+          updated.articles[index].version = version
+        }
+        updated.pending.removeAll { $0.id == result.id }
+      } else {
+        // コンフリクト発生を記録する
+        if result.status == "conflict", let version = result.version {
+          if let index = updated.pending.firstIndex(where: { $0.id == result.id }) {
+            updated.pending[index].version = version
+          }
+        }
+        hasConflict = true
+      }
+    }
+    return hasConflict
   }
 
   /// 記事リストの種別と識別子に一致する記事一覧を取得する

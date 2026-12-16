@@ -14,14 +14,16 @@ struct ContentView: View {
     NavigationStack {
       if sessionModel.session == nil {
         LoginView(
-          serverURL: $sessionModel.serverURL, secret: $sessionModel.secret, isLoading: sessionModel.isLoading,
+          serverURL: $sessionModel.serverURL, secret: $sessionModel.secret,
+          isLoading: sessionModel.isLoading,
           errorMessage: sessionModel.errorMessage
         ) {
           Task { await login() }
         }
       } else {
         FeedListView(
-          snapshot: readerModel.snapshot, errorMessage: readerModel.errorMessage ?? sessionModel.errorMessage,
+          snapshot: readerModel.snapshot,
+          errorMessage: readerModel.errorMessage ?? sessionModel.errorMessage,
           refresh: { await readerModel.refreshFeeds() },
           logout: logout)
       }
