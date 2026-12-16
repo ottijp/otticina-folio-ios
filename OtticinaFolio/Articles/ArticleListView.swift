@@ -47,17 +47,14 @@ struct ArticleListView: View {
           isConfirmingMarkAllRead = true
         }
         .disabled(model.isSyncing || articles.allSatisfy(\.isRead))
-        .confirmationDialog(
-          "すべての記事を既読にしますか？", isPresented: $isConfirmingMarkAllRead, titleVisibility: .visible
-        ) {
-          Button("すべて既読にする") {
-            guard !model.isSyncing else { return }
-            model.setRead(true, ids: articles.map(\.id))
-            dismiss()
-          }
-          Button("Cancel", role: .cancel) {}
-        }
         Spacer()
+      }
+    }
+    .background {
+      MarkAllReadConfirmation(isPresented: $isConfirmingMarkAllRead) {
+        guard !model.isSyncing else { return }
+        model.setRead(true, ids: articles.map(\.id))
+        dismiss()
       }
     }
     .overlay {
