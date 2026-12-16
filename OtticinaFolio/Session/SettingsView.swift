@@ -10,7 +10,7 @@ struct SettingsView: View {
         Section {
           Text(errorMessage)
             .font(.footnote)
-            .foregroundStyle(.red)
+            .foregroundStyle(FolioStyle.danger)
         }
       }
       Section {

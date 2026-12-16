@@ -10,7 +10,7 @@ struct FeedListView: View {
     List {
       if let errorMessage {
         Section {
-          Text(errorMessage).foregroundStyle(.red).font(.footnote)
+          Text(errorMessage).foregroundStyle(FolioStyle.danger).font(.footnote)
         }
         .listRowBackground(Color.clear)
         .listRowSeparator(.hidden)

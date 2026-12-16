@@ -2,6 +2,7 @@ import SwiftUI
 
 enum FolioStyle {
   static let accent = Color.accentColor
+  static let danger = Color.red
   struct Spacing {
     // swiftlint:disable identifier_name
     static let xs2: CGFloat = 4

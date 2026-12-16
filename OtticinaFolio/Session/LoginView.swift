@@ -45,7 +45,7 @@ struct LoginView: View {
         Section {
           Text(errorMessage)
             .font(.footnote)
-            .foregroundStyle(.red)
+            .foregroundStyle(FolioStyle.danger)
             .listRowBackground(Color.clear)
         }
       }

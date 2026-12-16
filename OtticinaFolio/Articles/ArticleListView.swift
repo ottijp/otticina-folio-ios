@@ -15,7 +15,7 @@ struct ArticleListView: View {
   var body: some View {
     List {
       if let error = model.errorMessage {
-        Text(error).font(.footnote).foregroundStyle(.red)
+        Text(error).font(.footnote).foregroundStyle(FolioStyle.danger)
           .listRowSeparator(.hidden)
       }
       ForEach(articles) { article in
