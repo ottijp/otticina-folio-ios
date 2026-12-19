@@ -4,7 +4,6 @@ import Foundation
 @MainActor
 final class SessionModel: ObservableObject {
   @Published var serverURL = ""
-  @Published var secret = ""
   @Published private(set) var session: Session?
   @Published private(set) var isLoading = false
   @Published var errorMessage: String?
@@ -23,8 +22,9 @@ final class SessionModel: ObservableObject {
   }
 
   /// 認証を行いトークンを取得する
-  func authenticate() async -> Session? {
+  func authenticate(serverURL: String, secret: String) async -> Session? {
     guard !isLoading else { return nil }
+    self.serverURL = serverURL
     isLoading = true
     errorMessage = nil
     defer { isLoading = false }
@@ -43,7 +43,6 @@ final class SessionModel: ObservableObject {
     try store.save(newSession)
     generation = UUID()
     session = newSession
-    secret = ""
     scheduleRenewal()
   }
 
@@ -55,7 +54,6 @@ final class SessionModel: ObservableObject {
     tokenTask?.cancel()
     tokenTask = nil
     session = nil
-    secret = ""
     errorMessage = nil
   }
 

@@ -32,8 +32,8 @@ final class ReaderModel: ObservableObject {
     }
   }
 
+  /// プレビュー用のコンストラクタ
   #if DEBUG
-    /// プレビュー用のコンストラクタ
     init(previewArticles: [Article]) {
       sessionModel = nil
       persistenceEnabled = false
@@ -41,6 +41,13 @@ final class ReaderModel: ObservableObject {
       snapshot = FeedSnapshot(
         unreadCount: previewArticles.filter { !$0.isRead }.count,
         categories: [], feeds: [], syncedAt: .now)
+    }
+
+    init(previewSnapshot: FeedSnapshot?, errorMessage: String? = nil) {
+      sessionModel = nil
+      persistenceEnabled = false
+      snapshot = previewSnapshot
+      self.errorMessage = errorMessage
     }
   #endif
 
