@@ -75,6 +75,6 @@ final class SettingsController: UITableViewController {
 
   #Preview("設定・エラー") {
     UINavigationController(rootViewController: SettingsController(
-      errorMessage: "サーバとの通信に失敗しました．", logout: {}))
+      errorMessage: "Unable to communicate with the server.", logout: {}))
   }
 #endif

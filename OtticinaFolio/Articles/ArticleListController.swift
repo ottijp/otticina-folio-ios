@@ -75,7 +75,7 @@ final class ArticleListController: UITableViewController {
     self.refreshControl = refreshControl
 
     // toolbar
-    let markAllTitle = String(localized: "すべて既読")
+    let markAllTitle = String(localized: "Mark All as Read")
     let markAllImage = UIImage(systemName: "checkmark")
     let markAllAction = UIAction(title: markAllTitle, image: markAllImage) { [weak self] _ in
       self?.confirmMarkAllRead()
@@ -85,7 +85,7 @@ final class ArticleListController: UITableViewController {
     toolbarItems = [.flexibleSpace(), markAllButton, .flexibleSpace()]
 
     // no articles label
-    emptyLabel.text = String(localized: "No articles") + "\n" + String(localized: "下に引いて同期してください．")
+    emptyLabel.text = String(localized: "No articles") + "\n" + String(localized: "Pull down to sync.")
     emptyLabel.textAlignment = .center
     emptyLabel.numberOfLines = 0
     emptyLabel.textColor = .secondaryLabel
@@ -176,8 +176,9 @@ final class ArticleListController: UITableViewController {
 
   /// すべてを既読にする確認ダイアログを表示する
   private func confirmMarkAllRead() {
-    let alert = UIAlertController(title: "すべての記事を既読にしますか？", message: nil, preferredStyle: .actionSheet)
-    alert.addAction(UIAlertAction(title: "すべて既読にする", style: .default) { [weak self] _ in
+    let alert = UIAlertController(
+      title: String(localized: "Mark all articles as read?"), message: nil, preferredStyle: .actionSheet)
+    alert.addAction(UIAlertAction(title: String(localized: "Mark All as Read"), style: .default) { [weak self] _ in
       guard let self, !self.model.isSyncing else { return }
       self.model.setRead(true, ids: self.orderedArticleIDs)
       self.navigationController?.popViewController(animated: true)
@@ -210,7 +211,7 @@ final class ArticleListController: UITableViewController {
     guard !model.isSyncing, case .article(let id)? = dataSource.itemIdentifier(for: indexPath) else { return nil }
     return UIContextMenuConfiguration(actionProvider: { [weak self] _ in
       UIMenu(children: [
-        UIAction(title: "ここまでを既読にする") { [weak self] _ in
+        UIAction(title: String(localized: "Mark as Read Up to Here")) { [weak self] _ in
           guard let self, !self.model.isSyncing,
             let index = self.orderedArticleIDs.firstIndex(of: id) else { return }
           self.model.setRead(true, ids: Array(self.orderedArticleIDs.prefix(through: index)))

@@ -58,5 +58,5 @@ struct SessionStore {
 
 enum StorageError: LocalizedError {
   case failed
-  var errorDescription: String? { "ログイン情報を安全に保存できませんでした．" }
+  var errorDescription: String? { String(localized: "Unable to securely store login information.") }
 }

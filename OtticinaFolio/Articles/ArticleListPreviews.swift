@@ -39,7 +39,7 @@
 
   #Preview("同期エラー") {
     let model = ReaderModel(previewArticles: articlePreviewSamples)
-    model.errorMessage = "サーバとの通信に失敗しました．"
+    model.errorMessage = "Unable to communicate with the server."
     return UINavigationController(rootViewController: ArticleListController(
       model: model, scope: .all, select: { _ in }))
   }

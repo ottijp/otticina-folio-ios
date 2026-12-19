@@ -76,7 +76,7 @@ final class ArticleCell: UITableViewCell {
     excerptLabel.text = article.plainText
     accessibilityLabel = [article.feedTitle, article.title, dateLabel.text, article.plainText]
       .compactMap { $0 }.joined(separator: ", ")
-    accessibilityValue = article.isRead ? String(localized: "既読") : String(localized: "未読")
+    accessibilityValue = article.isRead ? String(localized: "Read") : String(localized: "Unread")
     setNeedsLayout()
   }
 

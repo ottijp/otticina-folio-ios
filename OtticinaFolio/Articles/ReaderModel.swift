@@ -226,10 +226,12 @@ final class ReaderModel: ObservableObject {
 
 enum SyncError: LocalizedError {
   case conflict
-  var errorDescription: String? { "既読状態がサーバ上で変更されました．もう一度更新すると，この端末での変更を送信します．" }
+  var errorDescription: String? {
+    String(localized: "Read status changed on the server. Refresh again to send this device's changes.")
+  }
 }
 
 enum CacheError: LocalizedError {
   case saveFailed
-  var errorDescription: String? { "記事データを保存できませんでした．" }
+  var errorDescription: String? { String(localized: "Unable to save article data.") }
 }

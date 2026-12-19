@@ -51,13 +51,13 @@ enum APIError: LocalizedError {
     switch self {
     case .invalidURL:
       #if DEBUG
-        return "HTTP または HTTPS のサーバ URL を入力してください．"
+        return String(localized: "Enter an HTTP or HTTPS server URL.")
       #else
-        return "HTTPS のサーバ URL を入力してください．"
+        return String(localized: "Enter an HTTPS server URL.")
       #endif
-    case .unauthorized: return "認証できませんでした．ログイン情報を確認してください．"
-    case .server: return "サーバとの通信に失敗しました．"
-    case .invalidResponse: return "サーバからの応答を読み取れませんでした．"
+    case .unauthorized: return String(localized: "Authentication failed. Check your login credentials.")
+    case .server: return String(localized: "Unable to communicate with the server.")
+    case .invalidResponse: return String(localized: "Unable to read the server response.")
     }
   }
 }

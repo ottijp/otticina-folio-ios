@@ -220,7 +220,7 @@ final class LoginController: UIViewController {
 
   #Preview("エラー") {
     let controller = LoginController(previewServerURL: "https://example.com")
-    controller.update(isLoading: false, errorMessage: "サーバとの通信に失敗しました．")
+    controller.update(isLoading: false, errorMessage: "Unable to communicate with the server.")
     return UINavigationController(rootViewController: controller)
   }
 #endif
