@@ -189,9 +189,9 @@ final class FeedListController: UITableViewController {
     }
   }
 
-  override func tableView(_ tableView: UITableView, willSelectRowAt indexPath: IndexPath)
-    -> IndexPath?
-  {
+  override func tableView(
+    _ tableView: UITableView, willSelectRowAt indexPath: IndexPath
+  ) -> IndexPath? {
     guard let row = dataSource.itemIdentifier(for: indexPath) else { return nil }
     switch row {
     case .error, .empty: return nil
@@ -214,9 +214,9 @@ final class FeedListController: UITableViewController {
   }
 
   private final class FeedDataSource: UITableViewDiffableDataSource<Section, Row> {
-    override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int)
-      -> String?
-    {
+    override func tableView(
+      _ tableView: UITableView, titleForHeaderInSection section: Int
+    ) -> String? {
       switch snapshot().sectionIdentifiers[section] {
       case .categories: return String(localized: "Categories")
       case .feeds: return String(localized: "Feeds")

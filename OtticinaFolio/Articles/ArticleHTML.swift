@@ -15,16 +15,7 @@ enum ArticleHTML {
         $0.formatted(date: .abbreviated, time: .shortened)
       } ?? ""
 
-    let content: String
-    if fallback {
-      // fallbackモードはタグを除去したexcerptをテキストとして表示する
-      let notice = escape(String(localized: "Unable to display article content."))
-      let excerpt = escape(ArticleExcerpt.make(from: article.content))
-      content =
-        "<p class=\"load-error-notice\">\(notice)</p><p style=\"white-space: pre-wrap\">\(excerpt)</p>"
-    } else {
-      content = article.content
-    }
+    let content = fallback ? fallbackContent(article.content) : article.content
     let lightAccent = cssColor(.tintColor, style: .light)
     let darkAccent = cssColor(.tintColor, style: .dark)
     let lightDanger = cssColor(FolioStyle.danger, style: .light)
@@ -60,6 +51,15 @@ enum ArticleHTML {
       <hr class="divider">
       <main>\(content)</main></body></html>
       """
+  }
+
+  /// fallbackモードではタグを除去したexcerptをテキストとして表示する．
+  private static func fallbackContent(_ content: String) -> String {
+    let notice = escape(String(localized: "Unable to display article content."))
+    let excerpt = escape(ArticleExcerpt.make(from: content))
+    let message = "<p class=\"load-error-notice\">\(notice)</p>"
+    let body = "<p style=\"white-space: pre-wrap\">\(excerpt)</p>"
+    return message + body
   }
 
   /// 文字列をHTML内に置くためにエスケーピングする

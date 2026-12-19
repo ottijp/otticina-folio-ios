@@ -40,8 +40,8 @@ final class ArticleListController: UITableViewController {
     addUnreadArticles()
     updateContent()
     // dynamic typeの変更を監視して行高を変える
-    registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) {
-      (controller: ArticleListController, _: UITraitCollection) in
+    let sizeCategory = UITraitPreferredContentSizeCategory.self
+    registerForTraitChanges([sizeCategory]) { (controller: Self, _: UITraitCollection) in
       controller.tableView.beginUpdates()
       controller.tableView.endUpdates()
     }
@@ -95,8 +95,8 @@ final class ArticleListController: UITableViewController {
   }
 
   private func configureDataSource() {
-    dataSource = UITableViewDiffableDataSource(tableView: tableView) {
-      [weak self] tableView, indexPath, row in
+    let table: UITableView = tableView
+    dataSource = UITableViewDiffableDataSource(tableView: table) { [weak self] view, path, row in
       guard let self else { return nil }
       switch row {
       case .error:
@@ -111,7 +111,7 @@ final class ArticleListController: UITableViewController {
         return cell
       case .article(let id):
         guard let article = self.articlesByID[id],
-          let cell = tableView.dequeueReusableCell(withIdentifier: "article", for: indexPath)
+          let cell = view.dequeueReusableCell(withIdentifier: "article", for: path)
             as? ArticleCell
         else { return nil }
         cell.configure(article)
@@ -182,30 +182,31 @@ final class ArticleListController: UITableViewController {
     let alert = UIAlertController(
       title: String(localized: "Mark all articles as read?"), message: nil,
       preferredStyle: .actionSheet)
-    alert.addAction(
-      UIAlertAction(title: String(localized: "Mark All as Read"), style: .default) {
-        [weak self] _ in
-        guard let self, !self.model.isSyncing else { return }
-        self.model.setRead(true, ids: self.orderedArticleIDs)
-        self.navigationController?.popViewController(animated: true)
-      })
+    let title = String(localized: "Mark All as Read")
+    let confirm = UIAlertAction(title: title, style: .default) { [weak self] _ in
+      guard let self, !self.model.isSyncing else { return }
+      self.model.setRead(true, ids: self.orderedArticleIDs)
+      self.navigationController?.popViewController(animated: true)
+    }
+    alert.addAction(confirm)
     alert.addAction(UIAlertAction(title: String(localized: "Cancel"), style: .cancel))
     // 表示元を指定するとポップオーバーになって下部に表示できるが，確認操作後の処理にラグが生じるため，有効にしていない．
     // alert.popoverPresentationController?.barButtonItem = markAllButton
     present(alert, animated: true)
   }
 
-  override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat
-  {
+  override func tableView(
+    _ tableView: UITableView, heightForRowAt indexPath: IndexPath
+  ) -> CGFloat {
     guard case .article? = dataSource.itemIdentifier(for: indexPath) else {
       return UITableView.automaticDimension
     }
     return UIFontMetrics(forTextStyle: .body).scaledValue(for: 100, compatibleWith: traitCollection)
   }
 
-  override func tableView(_ tableView: UITableView, willSelectRowAt indexPath: IndexPath)
-    -> IndexPath?
-  {
+  override func tableView(
+    _ tableView: UITableView, willSelectRowAt indexPath: IndexPath
+  ) -> IndexPath? {
     guard !model.isSyncing, case .article? = dataSource.itemIdentifier(for: indexPath) else {
       return nil
     }
@@ -224,14 +225,13 @@ final class ArticleListController: UITableViewController {
     guard !model.isSyncing, case .article(let id)? = dataSource.itemIdentifier(for: indexPath)
     else { return nil }
     return UIContextMenuConfiguration(actionProvider: { [weak self] _ in
-      UIMenu(children: [
-        UIAction(title: String(localized: "Mark as Read Up to Here")) { [weak self] _ in
-          guard let self, !self.model.isSyncing,
-            let index = self.orderedArticleIDs.firstIndex(of: id)
-          else { return }
-          self.model.setRead(true, ids: Array(self.orderedArticleIDs.prefix(through: index)))
-        }
-      ])
+      let action = UIAction(title: String(localized: "Mark as Read Up to Here")) { [weak self] _ in
+        guard let self, !self.model.isSyncing,
+          let index = self.orderedArticleIDs.firstIndex(of: id)
+        else { return }
+        self.model.setRead(true, ids: Array(self.orderedArticleIDs.prefix(through: index)))
+      }
+      return UIMenu(children: [action])
     })
   }
 }
