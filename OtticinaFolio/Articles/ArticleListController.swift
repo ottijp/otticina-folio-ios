@@ -184,6 +184,8 @@ final class ArticleListController: UITableViewController {
       self.navigationController?.popViewController(animated: true)
     })
     alert.addAction(UIAlertAction(title: String(localized: "Cancel"), style: .cancel))
+    // 表示元を指定するとポップオーバーになって下部に表示できるが，確認操作後の処理にラグが生じるため，有効にしていない．
+    // alert.popoverPresentationController?.barButtonItem = markAllButton
     present(alert, animated: true)
   }
 
