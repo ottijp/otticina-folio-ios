@@ -8,7 +8,8 @@ final class FeedListController: UITableViewController {
 
   nonisolated enum Row: Hashable, Sendable {
     case error, empty, all
-    case category(Int), feed(Int)
+    case category(Int)
+    case feed(Int)
   }
 
   private struct Entry: Equatable {
@@ -101,7 +102,8 @@ final class FeedListController: UITableViewController {
       case .all, .category, .feed:
         // すべて，カテゴリ，フィード表示
         guard let entry = self.entries[row],
-          let cell = tableView.dequeueReusableCell(withIdentifier: "feed", for: indexPath) as? FeedCell
+          let cell = tableView.dequeueReusableCell(withIdentifier: "feed", for: indexPath)
+            as? FeedCell
         else { return nil }
         cell.configure(title: entry.title, symbol: entry.symbol, unreadCount: entry.count)
         return cell
@@ -137,7 +139,8 @@ final class FeedListController: UITableViewController {
       return previousEntries[row] != entries[row]
     }
     snapshot.reconfigureItems(changed)
-    let structureChanged = previous.sectionIdentifiers != snapshot.sectionIdentifiers
+    let structureChanged =
+      previous.sectionIdentifiers != snapshot.sectionIdentifiers
       || previous.itemIdentifiers != snapshot.itemIdentifiers
     if structureChanged || !changed.isEmpty {
       dataSource.apply(snapshot, animatingDifferences: hasAppliedSnapshot && structureChanged)
@@ -155,7 +158,8 @@ final class FeedListController: UITableViewController {
     snapshot.appendSections([.all, .categories, .feeds])
 
     // Allアイテムの追加
-    entries[.all] = Entry(title: String(localized: "All"), count: feedSnapshot.unreadCount, symbol: "tray.full")
+    entries[.all] = Entry(
+      title: String(localized: "All"), count: feedSnapshot.unreadCount, symbol: "tray.full")
     snapshot.appendItems([.all], toSection: .all)
 
     // カテゴリアイテムの追加
@@ -170,7 +174,8 @@ final class FeedListController: UITableViewController {
     for feed in feedSnapshot.feeds where 0 < feed.unreadCount {
       guard let id = Int(feed.id) else { continue }
       let row = Row.feed(id)
-      entries[row] = Entry(title: feed.title, count: feed.unreadCount, symbol: "dot.radiowaves.left.and.right")
+      entries[row] = Entry(
+        title: feed.title, count: feed.unreadCount, symbol: "dot.radiowaves.left.and.right")
       snapshot.appendItems([row], toSection: .feeds)
     }
   }
@@ -184,7 +189,9 @@ final class FeedListController: UITableViewController {
     }
   }
 
-  override func tableView(_ tableView: UITableView, willSelectRowAt indexPath: IndexPath) -> IndexPath? {
+  override func tableView(_ tableView: UITableView, willSelectRowAt indexPath: IndexPath)
+    -> IndexPath?
+  {
     guard let row = dataSource.itemIdentifier(for: indexPath) else { return nil }
     switch row {
     case .error, .empty: return nil
@@ -207,7 +214,9 @@ final class FeedListController: UITableViewController {
   }
 
   private final class FeedDataSource: UITableViewDiffableDataSource<Section, Row> {
-    override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+    override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int)
+      -> String?
+    {
       switch snapshot().sectionIdentifiers[section] {
       case .categories: return String(localized: "Categories")
       case .feeds: return String(localized: "Feeds")

@@ -18,20 +18,23 @@
 
   #Preview("フィード一覧") {
     let model = ReaderModel(previewSnapshot: feedPreviewSnapshot)
-    return UINavigationController(rootViewController: FeedScreenController(
-      readerModel: model, sessionModel: nil, select: { _ in }, openSettings: {}))
+    return UINavigationController(
+      rootViewController: FeedScreenController(
+        readerModel: model, sessionModel: nil, select: { _ in }, openSettings: {}))
   }
 
   #Preview("未同期") {
     let model = ReaderModel(previewSnapshot: nil)
-    return UINavigationController(rootViewController: FeedScreenController(
-      readerModel: model, sessionModel: nil, select: { _ in }, openSettings: {}))
+    return UINavigationController(
+      rootViewController: FeedScreenController(
+        readerModel: model, sessionModel: nil, select: { _ in }, openSettings: {}))
   }
 
   #Preview("同期エラー") {
     let model = ReaderModel(
       previewSnapshot: feedPreviewSnapshot, errorMessage: "Unable to communicate with the server.")
-    return UINavigationController(rootViewController: FeedScreenController(
-      readerModel: model, sessionModel: nil, select: { _ in }, openSettings: {}))
+    return UINavigationController(
+      rootViewController: FeedScreenController(
+        readerModel: model, sessionModel: nil, select: { _ in }, openSettings: {}))
   }
 #endif

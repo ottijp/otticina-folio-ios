@@ -55,7 +55,8 @@ enum APIError: LocalizedError {
       #else
         return String(localized: "Enter an HTTPS server URL.")
       #endif
-    case .unauthorized: return String(localized: "Authentication failed. Check your login credentials.")
+    case .unauthorized:
+      return String(localized: "Authentication failed. Check your login credentials.")
     case .server: return String(localized: "Unable to communicate with the server.")
     case .invalidResponse: return String(localized: "Unable to read the server response.")
     }

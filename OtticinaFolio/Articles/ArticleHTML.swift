@@ -10,16 +10,18 @@ enum ArticleHTML {
     } else {
       titleHTML = title
     }
-    let date = article.publicationDate.map {
-      $0.formatted(date: .abbreviated, time: .shortened)
-    } ?? ""
+    let date =
+      article.publicationDate.map {
+        $0.formatted(date: .abbreviated, time: .shortened)
+      } ?? ""
 
     let content: String
     if fallback {
       // fallbackモードはタグを除去したexcerptをテキストとして表示する
       let notice = escape(String(localized: "Unable to display article content."))
       let excerpt = escape(ArticleExcerpt.make(from: article.content))
-      content = "<p class=\"load-error-notice\">\(notice)</p><p style=\"white-space: pre-wrap\">\(excerpt)</p>"
+      content =
+        "<p class=\"load-error-notice\">\(notice)</p><p style=\"white-space: pre-wrap\">\(excerpt)</p>"
     } else {
       content = article.content
     }

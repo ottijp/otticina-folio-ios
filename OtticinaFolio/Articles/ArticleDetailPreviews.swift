@@ -20,17 +20,20 @@
 
   #Preview("記事詳細") {
     let model = ReaderModel(previewArticles: [detailPreviewArticle])
-    return UINavigationController(rootViewController: ArticleDetailController(model: model, articleID: 1))
+    return UINavigationController(
+      rootViewController: ArticleDetailController(model: model, articleID: 1))
   }
 
   #Preview("記事が見つからない場合") {
     let model = ReaderModel(previewArticles: [])
-    return UINavigationController(rootViewController: ArticleDetailController(model: model, articleID: 1))
+    return UINavigationController(
+      rootViewController: ArticleDetailController(model: model, articleID: 1))
   }
 
   #Preview("記事の読み込み失敗") {
     let model = ReaderModel(previewArticles: [detailPreviewArticle])
-    return UINavigationController(rootViewController: ArticleDetailController(
-      model: model, articleID: 1, initialState: .fallback))
+    return UINavigationController(
+      rootViewController: ArticleDetailController(
+        model: model, articleID: 1, initialState: .fallback))
   }
 #endif

@@ -67,13 +67,16 @@ final class AppCoordinator {
   /// 設定を表示する
   private func showSettings() {
     let controller = SettingsController(
-      readerModel: readerModel, sessionModel: sessionModel, logout: { [weak self] in self?.logout() })
+      readerModel: readerModel, sessionModel: sessionModel,
+      logout: { [weak self] in self?.logout() })
     navigation?.pushViewController(controller, animated: true)
   }
 
   /// ログインを実行する
   private func login(serverURL: String, secret: String) async {
-    guard let session = await sessionModel.authenticate(serverURL: serverURL, secret: secret) else { return }
+    guard let session = await sessionModel.authenticate(serverURL: serverURL, secret: secret) else {
+      return
+    }
     do {
       try readerModel.clear()
       try sessionModel.startSession(session)

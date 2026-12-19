@@ -33,14 +33,16 @@
   }
 
   #Preview("記事がない場合") {
-    UINavigationController(rootViewController: ArticleListController(
-      model: ReaderModel(previewArticles: []), scope: .all, select: { _ in }))
+    UINavigationController(
+      rootViewController: ArticleListController(
+        model: ReaderModel(previewArticles: []), scope: .all, select: { _ in }))
   }
 
   #Preview("同期エラー") {
     let model = ReaderModel(previewArticles: articlePreviewSamples)
     model.errorMessage = "Unable to communicate with the server."
-    return UINavigationController(rootViewController: ArticleListController(
-      model: model, scope: .all, select: { _ in }))
+    return UINavigationController(
+      rootViewController: ArticleListController(
+        model: model, scope: .all, select: { _ in }))
   }
 #endif

@@ -39,7 +39,8 @@ final class ArticleDetailController: UIViewController, WKNavigationDelegate {
     super.viewDidLoad()
     configureWebView()
     navigationItem.largeTitleDisplayMode = .never
-    readButton = UIBarButtonItem(image: nil, style: .plain, target: self, action: #selector(toggleRead))
+    readButton = UIBarButtonItem(
+      image: nil, style: .plain, target: self, action: #selector(toggleRead))
     shareButton = UIBarButtonItem(
       barButtonSystemItem: .action, target: self, action: #selector(shareArticle))
     updateContent()
@@ -150,7 +151,9 @@ final class ArticleDetailController: UIViewController, WKNavigationDelegate {
 
   /// 記事をシェアする
   @objc private func shareArticle() {
-    guard let url = article?.url, ["http", "https"].contains(url.scheme?.lowercased() ?? "") else { return }
+    guard let url = article?.url, ["http", "https"].contains(url.scheme?.lowercased() ?? "") else {
+      return
+    }
     let activity = UIActivityViewController(activityItems: [url], applicationActivities: nil)
     activity.popoverPresentationController?.barButtonItem = shareButton
     present(activity, animated: true)
@@ -165,7 +168,7 @@ final class ArticleDetailController: UIViewController, WKNavigationDelegate {
       decisionHandler(.allow)
       return
     }
-    //a リンクは標準ブラウザで開く
+    // a リンクは標準ブラウザで開く
     if let url = action.request.url, ["http", "https"].contains(url.scheme?.lowercased() ?? "") {
       UIApplication.shared.open(url)
     }
@@ -178,7 +181,8 @@ final class ArticleDetailController: UIViewController, WKNavigationDelegate {
   }
 
   func webView(
-    _ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error
+    _ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!,
+    withError error: Error
   ) {
     handleFailure(navigation, error: error)
   }
@@ -190,7 +194,8 @@ final class ArticleDetailController: UIViewController, WKNavigationDelegate {
   /// webviewのナビゲーションエラーをハンドルする
   private func handleFailure(_ navigation: WKNavigation?, error: Error) {
     guard let navigation, navigation === currentNavigation,
-      (error as NSError).code != NSURLErrorCancelled else { return }
+      (error as NSError).code != NSURLErrorCancelled
+    else { return }
     advanceFailureState()
   }
 

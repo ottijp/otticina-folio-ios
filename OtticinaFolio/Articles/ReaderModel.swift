@@ -227,7 +227,8 @@ final class ReaderModel: ObservableObject {
 enum SyncError: LocalizedError {
   case conflict
   var errorDescription: String? {
-    String(localized: "Read status changed on the server. Refresh again to send this device's changes.")
+    String(
+      localized: "Read status changed on the server. Refresh again to send this device's changes.")
   }
 }
 

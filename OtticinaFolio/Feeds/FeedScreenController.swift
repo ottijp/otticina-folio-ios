@@ -14,7 +14,8 @@ final class FeedScreenController: UIViewController {
     select: @escaping (ArticleScope) -> Void, openSettings: @escaping () -> Void
   ) {
     self.readerModel = readerModel
-    listController = FeedListController(readerModel: readerModel, sessionModel: sessionModel, select: select)
+    listController = FeedListController(
+      readerModel: readerModel, sessionModel: sessionModel, select: select)
     self.openSettings = openSettings
     super.init(nibName: nil, bundle: nil)
     title = String(localized: "Feeds")
@@ -31,7 +32,8 @@ final class FeedScreenController: UIViewController {
 
     // 設定ボタン
     navigationItem.rightBarButtonItem = UIBarButtonItem(
-      image: UIImage(systemName: "gearshape"), style: .plain, target: self, action: #selector(settingsRequested))
+      image: UIImage(systemName: "gearshape"), style: .plain, target: self,
+      action: #selector(settingsRequested))
 
     // 最終同期日時のラベル
     statusLabel.font = .preferredFont(forTextStyle: .footnote)
@@ -63,9 +65,12 @@ final class FeedScreenController: UIViewController {
       statusBackground.leadingAnchor.constraint(equalTo: view.leadingAnchor),
       statusBackground.trailingAnchor.constraint(equalTo: view.trailingAnchor),
       statusBackground.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-      statusLabel.topAnchor.constraint(equalTo: statusBackground.topAnchor, constant: FolioStyle.Spacing.xs),
-      statusLabel.leadingAnchor.constraint(equalTo: statusBackground.layoutMarginsGuide.leadingAnchor),
-      statusLabel.trailingAnchor.constraint(equalTo: statusBackground.layoutMarginsGuide.trailingAnchor),
+      statusLabel.topAnchor.constraint(
+        equalTo: statusBackground.topAnchor, constant: FolioStyle.Spacing.xs),
+      statusLabel.leadingAnchor.constraint(
+        equalTo: statusBackground.layoutMarginsGuide.leadingAnchor),
+      statusLabel.trailingAnchor.constraint(
+        equalTo: statusBackground.layoutMarginsGuide.trailingAnchor),
       statusLabel.bottomAnchor.constraint(
         equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -FolioStyle.Spacing.xs),
     ])

@@ -63,7 +63,8 @@ final class ArticleCell: UITableViewCell {
       stack.topAnchor.constraint(equalTo: contentView.topAnchor, constant: FolioStyle.Spacing.xs),
       stack.leadingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.leadingAnchor),
       stack.trailingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.trailingAnchor),
-      stack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -FolioStyle.Spacing.xs),
+      stack.bottomAnchor.constraint(
+        equalTo: contentView.bottomAnchor, constant: -FolioStyle.Spacing.xs),
     ])
   }
 
@@ -86,11 +87,11 @@ final class ArticleCell: UITableViewCell {
     guard 0 < titleLabel.bounds.width else { return }
     let singleLineHeight = titleLabel.font.lineHeight
     let measuredHeight = titleLabel.sizeThatFits(
-      CGSize(width: titleLabel.bounds.width, height: .greatestFiniteMagnitude)).height
+      CGSize(width: titleLabel.bounds.width, height: .greatestFiniteMagnitude)
+    ).height
     let numberOfLines = singleLineHeight * 1.5 < measuredHeight ? 1 : 2
     if excerptLabel.numberOfLines != numberOfLines {
       excerptLabel.numberOfLines = numberOfLines
     }
   }
 }
-

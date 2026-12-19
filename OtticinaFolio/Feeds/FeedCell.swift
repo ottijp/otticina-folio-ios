@@ -45,7 +45,8 @@ final class FeedCell: UITableViewCell {
     // レイアウト制約
     NSLayoutConstraint.activate([
       stack.topAnchor.constraint(equalTo: contentView.topAnchor, constant: FolioStyle.Spacing.xs),
-      stack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -FolioStyle.Spacing.xs),
+      stack.bottomAnchor.constraint(
+        equalTo: contentView.bottomAnchor, constant: -FolioStyle.Spacing.xs),
       stack.leadingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.leadingAnchor),
       stack.trailingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.trailingAnchor),
       contentView.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),

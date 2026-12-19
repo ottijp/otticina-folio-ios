@@ -14,7 +14,9 @@ final class SettingsController: UITableViewController {
     navigationItem.largeTitleDisplayMode = .never
   }
 
-  convenience init(readerModel: ReaderModel, sessionModel: SessionModel, logout: @escaping () -> Void) {
+  convenience init(
+    readerModel: ReaderModel, sessionModel: SessionModel, logout: @escaping () -> Void
+  ) {
     self.init(errorMessage: readerModel.errorMessage ?? sessionModel.errorMessage, logout: logout)
 
     // セッションエラーを監視
@@ -42,7 +44,9 @@ final class SettingsController: UITableViewController {
 
   override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { 1 }
 
-  override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+  override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath)
+    -> UITableViewCell
+  {
     let cell = UITableViewCell(style: .default, reuseIdentifier: nil)
     var content = cell.defaultContentConfiguration()
     if errorMessage != nil && indexPath.section == 0 {
@@ -74,7 +78,8 @@ final class SettingsController: UITableViewController {
   }
 
   #Preview("設定・エラー") {
-    UINavigationController(rootViewController: SettingsController(
-      errorMessage: "Unable to communicate with the server.", logout: {}))
+    UINavigationController(
+      rootViewController: SettingsController(
+        errorMessage: "Unable to communicate with the server.", logout: {}))
   }
 #endif

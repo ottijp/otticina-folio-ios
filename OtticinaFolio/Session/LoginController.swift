@@ -73,7 +73,8 @@ final class LoginController: UIViewController {
     let activeField = serverField.isFirstResponder ? serverField : secretField
     if activeField.isFirstResponder {
       let rect = activeField.convert(activeField.bounds, to: scrollView)
-      scrollView.scrollRectToVisible(rect.insetBy(dx: 0, dy: -FolioStyle.Spacing.sm), animated: false)
+      scrollView.scrollRectToVisible(
+        rect.insetBy(dx: 0, dy: -FolioStyle.Spacing.sm), animated: false)
     }
   }
 
@@ -137,12 +138,15 @@ final class LoginController: UIViewController {
       contentHeight,
       stack.centerYAnchor.constraint(equalTo: scrollView.contentLayoutGuide.centerYAnchor),
       stack.topAnchor.constraint(
-        greaterThanOrEqualTo: scrollView.contentLayoutGuide.topAnchor, constant: FolioStyle.Spacing.sm),
+        greaterThanOrEqualTo: scrollView.contentLayoutGuide.topAnchor,
+        constant: FolioStyle.Spacing.sm),
       stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
       stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
       stack.bottomAnchor.constraint(
-        lessThanOrEqualTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -FolioStyle.Spacing.sm),
-      scrollView.contentLayoutGuide.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor),
+        lessThanOrEqualTo: scrollView.contentLayoutGuide.bottomAnchor,
+        constant: -FolioStyle.Spacing.sm),
+      scrollView.contentLayoutGuide.widthAnchor.constraint(
+        equalTo: scrollView.frameLayoutGuide.widthAnchor),
     ])
 
     // タイトル
@@ -158,7 +162,8 @@ final class LoginController: UIViewController {
     stack.addArrangedSubview(formField(title: String(localized: "Server URL"), field: serverField))
 
     // Login secret
-    stack.addArrangedSubview(formField(title: String(localized: "Login secret"), field: secretField))
+    stack.addArrangedSubview(
+      formField(title: String(localized: "Login secret"), field: secretField))
 
     // エラーメッセージ
     errorLabel.font = .preferredFont(forTextStyle: .footnote)
@@ -193,7 +198,8 @@ final class LoginController: UIViewController {
   }
 
   private func updateButton() {
-    loginButton.isEnabled = !isLoading && !(serverField.text ?? "").isEmpty && !(secretField.text ?? "").isEmpty
+    loginButton.isEnabled =
+      !isLoading && !(serverField.text ?? "").isEmpty && !(secretField.text ?? "").isEmpty
     loginButton.configuration?.showsActivityIndicator = isLoading
   }
 
